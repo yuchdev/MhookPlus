@@ -36,6 +36,12 @@ Checks: "*,\
   -bugprone-easily-swappable-parameters,\
   -readability-trailing-comma"
 WarningsAsErrors: ''
+# ExcludeHeaderFilterRegex (clang-tidy >= 19): disasm/ is vendored and frozen
+# in its entirety ("wrap, don't rewrite"), so diagnostics from its headers
+# (e.g. <disasm/disasm.h>, included by mhook.cpp) are never reported. Matches
+# both path separators. disasm-pp (milestone 0004) is our own code and is not
+# excluded.
+ExcludeHeaderFilterRegex: '.*disasm[/\\].*'
 # -Wmissing-prototypes: with `using namespace X;` in a .cpp file, an unqualified
 # free-function definition silently defines a new global function instead of
 # X::f (coding standard, "Namespaces"); this flags it as

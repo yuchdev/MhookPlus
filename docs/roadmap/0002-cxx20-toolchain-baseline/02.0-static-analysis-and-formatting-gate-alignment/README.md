@@ -1,7 +1,7 @@
 # Story 02.0 - Static analysis and formatting gate alignment
 
 **Parent milestone:** [plan.md](../plan.md)
-**Status:** ⬜ Not started
+**Status:** ✅ Complete
 **Depends on:** Story 01.0 (needs C++20 already set so `clang-tidy`'s C++20-aware checks run against a tree that actually compiles at that standard)
 
 ## Scope
@@ -12,9 +12,9 @@ The repo already has `.clang-format` and `.clang-tidy` at root (confirmed presen
 
 | #  | Document | Status | Blocks |
 |----|----------|--------|--------|
-| 01 | [Update clang-format and clang-tidy for C++20](01-update-clang-format-clang-tidy-for-cxx20.md) | ⬜ Not started | 02 |
-| 02 | [Add format and tidy check scripts](02-add-format-and-tidy-check-scripts.md) | ⬜ Not started | 03 |
-| 03 | [Tests](03-tests.md) | ⬜ Not started | - |
+| 01 | [Update clang-format and clang-tidy for C++20](01-update-clang-format-clang-tidy-for-cxx20.md) | ✅ Complete | 02 |
+| 02 | [Add format and tidy check scripts](02-add-format-and-tidy-check-scripts.md) | ✅ Complete | 03 |
+| 03 | [Tests](03-tests.md) | ✅ Complete | - |
 
 ## Key constraints
 

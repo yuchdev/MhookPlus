@@ -1,0 +1,15 @@
+# clang-format (>= 18) skips files matching these patterns (paths relative to
+# this file). disasm/ is vendored and frozen in its entirety; see
+# docs/dev/clang_tooling.md. The legacy-file exclusions (until milestones
+# 0005-0007) live only in the format gate scripts, not here.
+#
+# clang-format 19.1 (the VS 2022 bundled LLVM) does not let `**` cross
+# directory levels, so disasm/** alone does not match disasm/src/cpu.c. The
+# explicit depth patterns below cover every level of the disasm/ tree today
+# (disasm/src/*.c, disasm/include/disasm/*.h); disasm/** is kept for newer
+# clang-format versions and as the canonical statement of intent.
+disasm/**
+disasm/*
+disasm/*/*
+disasm/*/*/*
+disasm/*/*/*/*

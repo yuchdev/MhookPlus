@@ -1,0 +1,2 @@
+# Shell scripts must keep LF endings so they run on non-Windows CI (milestone 0008).
+*.sh text eol=lf

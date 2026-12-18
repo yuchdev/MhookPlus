@@ -1,7 +1,7 @@
 # Story 01.0 - Raise language standard and compiler flags
 
 **Parent milestone:** [plan.md](../plan.md)
-**Status:** ⬜ Not started
+**Status:** ✅ Complete
 **Depends on:** [docs/roadmap/0001-repository-restructuring/plan.md](/docs/roadmap/0001-repository-restructuring/plan.md) (needs the root-level `disasm/`, `mhook/`, `mhook-test-app/` `CMakeLists.txt` files already in place to edit)
 
 ## Scope
@@ -12,9 +12,9 @@ This story sets `target_compile_features(<target> PUBLIC cxx_std_20)` (preferred
 
 | #  | Document | Status | Blocks |
 |----|----------|--------|--------|
-| 01 | [Raise C++ standard in CMake](01-raise-cxx-standard-in-cmake.md) | ⬜ Not started | 02 |
-| 02 | [Configure warning level and /WX](02-configure-warning-level-and-werror.md) | ⬜ Not started | 03 |
-| 03 | [Tests](03-tests.md) | ⬜ Not started | - |
+| 01 | [Raise C++ standard in CMake](01-raise-cxx-standard-in-cmake.md) | ✅ Complete | 02 |
+| 02 | [Configure warning level and /WX](02-configure-warning-level-and-werror.md) | ✅ Complete | 03 |
+| 03 | [Tests](03-tests.md) | ✅ Complete | - |
 
 ## Key constraints
 

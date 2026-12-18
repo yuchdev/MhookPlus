@@ -23,7 +23,16 @@
 #include <tlhelp32.h>
 #include <stdio.h>
 
+// C4324: vendored disasm.h pads an aligned struct; disasm is frozen, so the
+// warning is silenced at this include site only.
+#ifdef _MSC_VER
+#pragma warning(push)
+#pragma warning(disable: 4324)
+#endif
 #include <disasm/disasm.h>
+#ifdef _MSC_VER
+#pragma warning(pop)
+#endif
 #include <mhook/mhook.h>
 
 //=========================================================================
@@ -406,8 +415,17 @@ static MHOOKS_TRAMPOLINE* TrampolineAlloc(PBYTE pSystemFunction, S64 nLimitUp, S
 	pLower = pLower < (PBYTE)(DWORD_PTR)0x0000000080000000 ? 
 						(PBYTE)(0x1) : (PBYTE)(pLower - (PBYTE)0x7fff0000);
 	PBYTE pUpper = pSystemFunction + nLimitDown;
-	pUpper = pUpper < (PBYTE)(DWORD_PTR)0xffffffff80000000 ? 
+	// C4310 (Win32 only): the 64-bit constants below truncate to 32 bits on x86.
+	// That truncation is the existing behaviour and is kept; warning silenced only.
+#ifdef _MSC_VER
+#pragma warning(push)
+#pragma warning(disable: 4310)
+#endif
+	pUpper = pUpper < (PBYTE)(DWORD_PTR)0xffffffff80000000 ?
 		(PBYTE)(pUpper + (DWORD_PTR)0x7ff80000) : (PBYTE)(DWORD_PTR)0xfffffffffff80000;
+#ifdef _MSC_VER
+#pragma warning(pop)
+#endif
 	ODPRINTF((L"mhooks: TrampolineAlloc: Allocating for %p between %p and %p", pSystemFunction, pLower, pUpper));
 
 	// try to find a trampoline in the specified range
@@ -642,6 +660,11 @@ static void FixupIPRelativeAddressing(PBYTE pbNew, PBYTE pbOriginal, MHOOKS_PATC
 			dwNewDisplacement));
 		*(PDWORD)(pbNew + pdata->rips[i].dwOffset) = dwNewDisplacement;
 	}
+#else
+	// C4100: no RIP-relative fixup exists on x86; parameters intentionally unused.
+	UNREFERENCED_PARAMETER(pbNew);
+	UNREFERENCED_PARAMETER(pbOriginal);
+	UNREFERENCED_PARAMETER(pdata);
 #endif
 }
 

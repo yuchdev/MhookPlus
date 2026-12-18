@@ -80,7 +80,7 @@ ULONG WINAPI HookNtOpenProcess(OUT PHANDLE ProcessHandle,
 							   IN PVOID ObjectAttributes, 
 							   IN PCLIENT_ID ClientId)
 {
-	printf("***** Call to open process %d\n", ClientId->UniqueProcess);
+	printf("***** Call to open process %d\n", (int)ClientId->UniqueProcess); // C4477: (int) yields the same low 32 bits printf read before
 	return TrueNtOpenProcess(ProcessHandle, AccessMask, 
 		ObjectAttributes, ClientId);
 }
@@ -110,7 +110,7 @@ int WSAAPI Hookgetaddrinfo(const char* nodename, const char* servname, const str
 // is in place
 //
 LPVOID WINAPI HookHeapAlloc(HANDLE a_Handle, DWORD a_Bla, SIZE_T a_Bla2) {
-	printf("***** Call to HeapAlloc(0x%p, %u, 0x%p)\n", a_Handle, a_Bla, a_Bla2);
+	printf("***** Call to HeapAlloc(0x%p, %u, 0x%p)\n", a_Handle, a_Bla, (void*)a_Bla2); // C4477: SIZE_T -> void*, same width and bits
 	return TrueHeapAlloc(a_Handle, a_Bla, a_Bla2);
 }
 
@@ -126,6 +126,9 @@ ULONG WINAPI HookNtClose(HANDLE hHandle) {
 //=========================================================================
 int main(int argc, char* argv[])
 {
+	// C4100: command-line arguments are not used by this demo.
+	UNREFERENCED_PARAMETER(argc);
+	UNREFERENCED_PARAMETER(argv);
 	HANDLE hProc = NULL;
 
 	// Set the hook
@@ -182,7 +185,7 @@ int main(int argc, char* argv[])
 		// in this context anyway.
 		WSADATA wd = {0};
 		WSAStartup(MAKEWORD(2, 2), &wd);
-		char* ip = "localhost";
+		const char* ip = "localhost"; // const: C++20 /permissive- rejects string literal -> char* (C2440); no behaviour change
 		struct addrinfo aiHints;
 		struct addrinfo *res = NULL;
 		memset(&aiHints, 0, sizeof(aiHints));
